@@ -65,3 +65,26 @@ test('recovers from a failed request', async () => {
     await user.click(await screen.findByText('Reintentar'));
     expect(await screen.findByText('Catálogo de libros')).toBeInTheDocument();
 });
+
+test('matches every edition to its documented ISBN and local cover', async () => {
+    const { readFileSync } = await import('node:fs');
+    const sources = readFileSync('docs/portadas.md', 'utf8');
+    const editions = Array.from(sources.matchAll(/\/(97\d{11})\//g), (match) => match[1]);
+    expect(books.map((book) => book.isbn)).toEqual(editions);
+    expect(new Set(editions).size).toBe(books.length);
+    for (const book of books) {
+        const cover = readFileSync(`public/covers/${book.id}.webp`);
+        expect(cover.toString('ascii', 8, 12)).toBe('WEBP');
+    }
+});
+
+test('shows a recoverable error when GraphQL fails', async () => {
+    server.use(
+        http.post('*/graphql', () => HttpResponse.json({ errors: [{ message: 'Error de consulta' }] }), {
+            once: true,
+        }),
+    );
+    const user = openPage();
+    await user.click(await screen.findByText('Reintentar'));
+    expect(await screen.findByText('16 libros')).toBeInTheDocument();
+});

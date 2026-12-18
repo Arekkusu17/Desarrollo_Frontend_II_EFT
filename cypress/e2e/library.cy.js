@@ -16,20 +16,26 @@ describe('Library', () => {
     it('searches by author and ISBN and resets filters', () => {
         cy.contains('button', 'Novela').click();
         cy.contains('10 libros');
+        cy.get('h2').should('have.length', 10);
         cy.get('input').type('garcia');
         cy.contains('1 libro');
-        cy.get('input').clear().type('9780147514011');
+        cy.get('input').clear().type('9788413628448');
         cy.contains('h2', 'Mujercitas');
+        cy.get('img.cover').should('have.prop', 'naturalWidth').and('be.gt', 0);
         cy.get('input').type('0');
         cy.contains('Limpiar filtros').click();
         cy.contains('16 libros');
     });
     it('shows borrowed copies and reader dates', () => {
+        cy.viewport(1366, 768);
         cy.contains('button', 'Misterio').click();
+        cy.contains('2 libros');
+        cy.screenshot('mystery', { capture: 'viewport' });
         cy.contains('h2', 'Asesinato').click();
         cy.contains('Disponibles 0');
         cy.contains('Diego Ríos');
         cy.contains('Devolución 25/12/2026');
+        cy.screenshot('detail', { capture: 'viewport' });
         cy.contains('Volver al catálogo').click();
         cy.contains('2 libros');
     });
@@ -56,7 +62,7 @@ describe('Library', () => {
             cy.document().then((doc) =>
                 cy.wrap(doc.documentElement.scrollWidth).should('be.lte', width),
             );
-            if (width !== 768) cy.screenshot('catalog-' + width, { capture: 'viewport' });
+            cy.screenshot('catalog-' + width, { capture: 'viewport' });
         }
     });
 });

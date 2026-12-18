@@ -1,6 +1,6 @@
 # Portadas del catálogo
 
-Imágenes de referencia de ediciones en español consultadas en Casa del Libro. Los ISBN de los datos simulados pueden corresponder a otras ediciones. Las ilustraciones pertenecen a sus respectivos titulares.
+Imágenes de referencia de ediciones en español consultadas en Casa del Libro. El ISBN de cada ficha identifica la edición utilizada para la portada. Las ilustraciones pertenecen a sus respectivos titulares.
 
 - [Cien años de soledad García Márquez](https://www.casadellibro.com/libro-cien-anos-de-soledad/9788439728368/2287520)
 - [Dune Frank Herbert](https://www.casadellibro.com/libro-dune-nueva-edicion-las-cronicas-de-dune-1/9788466356954/11777790)
