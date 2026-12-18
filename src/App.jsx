@@ -21,7 +21,7 @@ function Layout() {
                         </NavLink>
                         <NavLink to="/usuarios">
                             <Users />
-                            Usuarios
+                            Préstamos
                         </NavLink>
                     </nav>
                 </div>

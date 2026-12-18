@@ -50,7 +50,7 @@ test('filters, opens loans and keeps the genre on return', async () => {
     await user.type(screen.getByRole('searchbox'), 'zzz');
     await user.click(screen.getByText('Limpiar filtros'));
     expect(screen.getByText('16 libros')).toBeInTheDocument();
-    await user.click(screen.getByText('Usuarios'));
+    await user.click(screen.getByText('Préstamos'));
     expect(await screen.findByText('Sin préstamos activos.')).toBeInTheDocument();
     await user.click(screen.getByText('Dune'));
     expect(await screen.findByText('Disponibles 3')).toBeInTheDocument();

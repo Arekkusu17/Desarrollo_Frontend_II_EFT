@@ -29,7 +29,7 @@ describe('Library', () => {
         cy.contains('2 libros');
     });
     it('links a user to a book and handles empty loans', () => {
-        cy.contains('Usuarios').click();
+        cy.contains('Préstamos').click();
         cy.contains('Sin préstamos activos.');
         cy.contains('Dune').click();
         cy.contains('Disponibles 3');

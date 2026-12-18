@@ -1,7 +1,7 @@
 # Lecturas para Todos
 
 Evaluación Final Transversal de Desarrollo Frontend II (PFY2202), semana 9, forma B.
-Biblioteca de consulta con datos ficticios y acceso directo. El catálogo permite buscar por título, autor o ISBN y filtrar por género. Al abrir un libro se muestran las copias disponibles y prestadas, los lectores y las fechas. La vista Usuarios agrupa los préstamos activos por persona. No hay autenticación ni edición.
+Biblioteca de consulta con datos ficticios y acceso directo. El catálogo permite buscar por título, autor o ISBN y filtrar por género. Al abrir un libro se muestran las copias disponibles y prestadas, los lectores y las fechas. La vista Préstamos agrupa los préstamos activos por persona. No hay autenticación ni edición.
 
 ## Ejecución local
 
