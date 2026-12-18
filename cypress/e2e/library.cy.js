@@ -1,0 +1,49 @@
+describe('Library', () => {
+    beforeEach(() => {
+        cy.visit('/');
+        cy.contains('Catálogo de libros');
+    });
+    afterEach(() => {
+        cy.window().then((win) => {
+            if (win.__coverage__) cy.task('collect', win.__coverage__);
+        });
+    });
+    it('searches by author and ISBN and resets filters', () => {
+        cy.contains('button', 'Novela').click();
+        cy.contains('10 libros');
+        cy.get('input').type('garcia');
+        cy.contains('1 libro');
+        cy.get('input').clear().type('9780147514011');
+        cy.contains('h2', 'Mujercitas');
+        cy.get('input').type('0');
+        cy.contains('Limpiar filtros').click();
+        cy.contains('16 libros');
+    });
+    it('shows borrowed copies and reader dates', () => {
+        cy.contains('button', 'Misterio').click();
+        cy.contains('h2', 'Asesinato').click();
+        cy.contains('Disponibles 0');
+        cy.contains('Diego Ríos');
+        cy.contains('Devolución 25/12/2026');
+        cy.contains('Volver al catálogo').click();
+        cy.contains('2 libros');
+    });
+    it('links a user to a book and handles empty loans', () => {
+        cy.contains('Usuarios').click();
+        cy.contains('Sin préstamos activos.');
+        cy.contains('Dune').click();
+        cy.contains('Disponibles 3');
+        cy.contains('Catálogo').click();
+        cy.contains('h2', 'La casa').click();
+        cy.contains('Sin préstamos activos.');
+    });
+    it('fits mobile and desktop widths', () => {
+        for (const width of [375, 768, 1366]) {
+            cy.viewport(width, 900);
+            cy.document().then((doc) =>
+                cy.wrap(doc.documentElement.scrollWidth).should('be.lte', width),
+            );
+            if (width !== 768) cy.screenshot('catalog-' + width, { capture: 'viewport' });
+        }
+    });
+});
