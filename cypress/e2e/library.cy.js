@@ -36,7 +36,15 @@ describe('Library', () => {
     it('links a user to a book and handles empty loans', () => {
         cy.contains('Préstamos').click();
         cy.contains('Sin préstamos activos.');
-        cy.contains('Dune').click();
+        cy.viewport(375, 900);
+        cy.get('img.cover')
+            .should('have.length', 7)
+            .each((cover) => {
+                cy.wrap(cover).should('have.prop', 'naturalWidth').and('be.gt', 0);
+            });
+        cy.document().then((doc) => cy.wrap(doc.documentElement.scrollWidth).should('be.lte', 375));
+        cy.screenshot('loans-mobile', { capture: 'viewport' });
+        cy.get('img[src$="/dune.webp"]').click();
         cy.contains('Disponibles 3');
         cy.contains('Catálogo').click();
         cy.contains('h2', 'La casa').click();

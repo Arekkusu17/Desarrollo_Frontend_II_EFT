@@ -165,3 +165,7 @@ strong {
         font-size: 11px;
     }
 }
+.loan-cover .cover {
+    width: 68px;
+    height: 102px;
+}
