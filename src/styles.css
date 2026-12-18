@@ -114,39 +114,9 @@ strong {
     width: 106px;
     height: 158px;
     flex: none;
-    position: relative;
-    border-radius: 3px 6px 6px 3px;
-    text-align: center;
-    box-shadow: 2px 4px 6px #1b261e29;
-    overflow: hidden;
-    color: #fff6db;
-}
-.cover span {
-    display: block;
-    font:
-        bold 15px/1.05 Georgia,
-        serif;
-    padding: 14px 6px 0 10px;
-    text-wrap: balance;
-}
-.cover small {
-    position: absolute;
-    bottom: 5px;
-    left: 4px;
-    right: 0;
-    color: white;
-    font-size: 8px;
-}
-.cover svg {
-    position: absolute;
-    width: 100%;
-    bottom: 0;
-}
-.cover:after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, #0004, transparent 5%, #0003 7%, #fff1 9%, transparent 16%);
+    object-fit: contain;
+    object-position: center top;
+    filter: drop-shadow(2px 4px 3px #1b261e29);
 }
 @media (max-width: 1000px) {
     .hero {
@@ -193,8 +163,5 @@ strong {
     }
     .card small {
         font-size: 11px;
-    }
-    .cover small {
-        font-size: 8px;
     }
 }

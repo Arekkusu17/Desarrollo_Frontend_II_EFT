@@ -2,6 +2,11 @@ describe('Library', () => {
     beforeEach(() => {
         cy.visit('/');
         cy.contains('Catálogo de libros');
+        cy.get('img.cover')
+            .should('have.length', 16)
+            .each((cover) => {
+                cy.wrap(cover).should('have.prop', 'naturalWidth').and('be.gt', 0);
+            });
     });
     afterEach(() => {
         cy.window().then((win) => {

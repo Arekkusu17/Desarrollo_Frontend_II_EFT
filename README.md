@@ -38,3 +38,5 @@ Versión c697d80, Node 22.22.3 y Electron 138. ESLint y compilación correctos.
 | Cypress | 4/4 | 91,91 % | 90,90 % | 95,12 % | 91,30 % |
 
 [Escritorio](docs/evidencias/semana-9/catalog-1366.png) · [Móvil](docs/evidencias/semana-9/catalog-375.png) · [Informe Cypress](docs/evidencias/semana-9/cypress.json)
+
+[Fuentes de las portadas](docs/portadas.md)
