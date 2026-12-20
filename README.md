@@ -5,6 +5,12 @@ Biblioteca de consulta con datos ficticios y acceso directo. El catálogo permit
 
 ![Catálogo en escritorio con búsqueda, géneros, portadas y disponibilidad de cada libro](docs/evidencias/semana-9/catalog-1366.png)
 
+## Aplicación en línea
+
+[Abrir Lecturas para Todos](https://arekkusu17.github.io/Desarrollo_Frontend_II_EFT/)
+
+Cada actualización de `main` ejecuta ESLint, las pruebas de Jest con cobertura y la compilación de Vite. Si todos los pasos terminan correctamente, GitHub Actions publica el contenido de `dist` en GitHub Pages.
+
 ## Ejecución local
 
 Usa Node.js 22.13 o posterior de la rama 22, o Node.js 24 o superior, npm y un navegador con Service Workers. Desde la raíz del repositorio ejecuta lo siguiente.
